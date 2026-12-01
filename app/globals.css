@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/*
+  Kestrel Dental Studio design tokens.
+  Palette taken from the kestrel's plumage, set in a cool, quiet clinic:
+  enamel walls, slate furniture, one warm chestnut detail.
+*/
+@theme {
+  --color-enamel: #eef3f2;
+  --color-porcelain: #fafcfb;
+  --color-mist: #d6e0de;
+  --color-line: #7d9198;
+  --color-slate: #1e3039;
+  --color-slate-deep: #15242c;
+  --color-slate-2: #4a606b;
+  --color-chestnut: #9a4a26;
+  --color-buff: #e8d9c2;
+  --color-error: #a3262a;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --focus: var(--color-chestnut);
+  --header-h: 4.5rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-enamel);
+  color: var(--color-slate);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-buff);
+  color: var(--color-slate);
+}
+
+/* Dark surfaces swap the focus colour so the ring stays visible. */
+.on-dark {
+  --focus: var(--color-buff);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-optical-sizing: auto;
+}
+
+/* Phone numbers never break across lines. */
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.tabular {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- One orchestrated load moment: the hero ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 900ms var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .settle {
+    animation: settle 700ms var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Accordion height animation ---------- */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-panel {
+    transition: grid-template-rows 320ms var(--ease-soft);
+  }
+}
+
+/* ---------- Form controls ---------- */
+.field-input {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.7rem 0.9rem;
+  color: var(--color-slate);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.field-input::placeholder {
+  color: #5f737b;
+}
+.field-input:hover {
+  border-color: var(--color-slate-2);
+}
+.field-input:focus-visible {
+  outline: none;
+  border-color: var(--color-slate);
+  box-shadow: 0 0 0 3px rgb(154 74 38 / 0.35);
+}
+.field-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+.field-input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px rgb(163 38 42 / 0.25);
+}
+select.field-input {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e3039' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+textarea.field-input {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+input[type="date"].field-input {
+  appearance: none;
+}
